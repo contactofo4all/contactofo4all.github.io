@@ -4,30 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FO4ALL Gestión</title>
-  <!-- Página de redirección de FO4ALL. Solo redirige; no contiene datos del negocio. -->
-  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzV3SU_3IgOKeI5_sWvB5hTmdUi6AP5CT5e4V-Mk4Qxk7lo8bDVFh0m0Q7ZUQFIlSchfQ/exec">
-  <link rel="canonical" href="https://script.google.com/macros/s/AKfycbzV3SU_3IgOKeI5_sWvB5hTmdUi6AP5CT5e4V-Mk4Qxk7lo8bDVFh0m0Q7ZUQFIlSchfQ/exec">
+  <!--
+    Acceso al panel de FO4ALL. No contiene datos del negocio.
+    - Abierta en Safari: no redirige, para que "Agregar a pantalla de inicio" tome el logo como ícono.
+    - Abierta desde el ícono de la pantalla de inicio (modo app): entra directo al panel.
+  -->
   <link rel="icon" type="image/png" href="/icono-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="FO4ALL">
   <meta name="theme-color" content="#15803d">
-  <meta property="og:title" content="FO4ALL Gestión">
-  <meta property="og:description" content="Panel de gestión de FO4ALL.">
-  <meta property="og:image" content="https://contactofo4all.github.io/icono-192.png">
-  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      display: flex; min-height: 100vh; align-items: center; justify-content: center; text-align: center; color: #1f2937; }
-    img { width: 96px; height: 96px; border-radius: 50%; }
-    a { color: #15803d; font-weight: 700; }
+      display: flex; min-height: 100vh; align-items: center; justify-content: center; text-align: center;
+      color: #1f2937; padding: 20px; box-sizing: border-box; }
+    img { width: 110px; height: 110px; border-radius: 50%; }
+    .btn { display: inline-block; background: #15803d; color: #fff; text-decoration: none; font-weight: 700;
+      border-radius: 12px; padding: 14px 28px; font-size: 18px; margin: 10px 0 24px; }
+    .ayuda { color: #6b7280; font-size: 14px; max-width: 340px; margin: 0 auto; }
   </style>
 </head>
 <body>
   <div>
     <img src="/icono-192.png" alt="FO4ALL">
-    <p>Abriendo FO4ALL Gestión…</p>
-    <p><a href="https://script.google.com/macros/s/AKfycbzV3SU_3IgOKeI5_sWvB5hTmdUi6AP5CT5e4V-Mk4Qxk7lo8bDVFh0m0Q7ZUQFIlSchfQ/exec">Toque aquí si no avanza automáticamente</a></p>
+    <h1>FO4ALL Gestión</h1>
+    <a class="btn" id="entrar" href="https://script.google.com/macros/s/AKfycbzV3SU_3IgOKeI5_sWvB5hTmdUi6AP5CT5e4V-Mk4Qxk7lo8bDVFh0m0Q7ZUQFIlSchfQ/exec">Entrar</a>
+    <p class="ayuda">Para instalarla en el iPhone: toque <strong>Compartir</strong> (cuadrado con flecha)
+      → <strong>Agregar a pantalla de inicio</strong> → <strong>Agregar</strong>.
+      Desde ese ícono entrará directo al panel.</p>
   </div>
-  <script>location.replace("https://script.google.com/macros/s/AKfycbzV3SU_3IgOKeI5_sWvB5hTmdUi6AP5CT5e4V-Mk4Qxk7lo8bDVFh0m0Q7ZUQFIlSchfQ/exec");</script>
+  <script>
+    // Desde el ícono de la pantalla de inicio (modo app) se entra directo.
+    var modoApp = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (modoApp) location.replace(document.getElementById('entrar').href);
+  </script>
 </body>
 </html>
