@@ -18,3 +18,10 @@ marco de Google), para que funcione dentro de Instagram, Facebook y WhatsApp. Lo
 (nombre, precio, tallas disponibles, fotos, ofertas) se piden a la aplicación con `?vista=catalogo-json`.
 `app.js` es una copia de `src/CatalogoApp.html` del repositorio `fo4all-gestion`: si se cambia el diseño
 del catálogo, hay que actualizar ambos.
+
+## Vista previa al compartir
+
+`vista-previa.jpg` (1200×630 px) es la imagen que muestran WhatsApp, Facebook, Instagram y TikTok al
+compartir el enlace (etiquetas `og:` y `twitter:` en `index.html` y `catalogo/index.html`). Su fuente
+editable es `recursos/vista-previa.html` del repositorio `fo4all-gestion`. Si se reemplaza la imagen,
+conviene cambiarle el nombre (y actualizar las etiquetas), porque las redes guardan la imagen anterior en caché.
