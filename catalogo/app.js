@@ -326,6 +326,51 @@ function mostrarConfirmacion(hoja, id, nombre, url) {
     el('button', { type: 'button', class: 'boton-secundario', onclick: cerrarPedido }, 'Seguir viendo el catálogo')));
 }
 
+// ------------------------------------------------------------ redes sociales y teléfono
+// Íconos dibujados con figuras simples (sin imágenes externas). Las direcciones salen de
+// Configuración → Negocio (WhatsApp, Instagram, Facebook): al cambiarlas allí, cambian aquí.
+const SVG_NS = 'http:' + '\/\/' + 'www.w3.org/2000/svg';
+const ICONOS = {
+  instagram: [['rect', { x: 3, y: 3, width: 18, height: 18, rx: 5.5, fill: 'none', stroke: '#fff', 'stroke-width': 2 }],
+    ['circle', { cx: 12, cy: 12, r: 4.2, fill: 'none', stroke: '#fff', 'stroke-width': 2 }],
+    ['circle', { cx: 17.2, cy: 6.8, r: 1.3, fill: '#fff' }]],
+  facebook: [['path', { fill: '#fff', d: 'M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.4v3.3h2.8V22z' }]],
+  whatsapp: [['path', { fill: 'none', stroke: '#fff', 'stroke-width': 1.9, 'stroke-linejoin': 'round', d: 'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z' }],
+    ['path', { fill: '#fff', d: 'M9.1 7.6c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .6-.2 1.1-.6 1.5-.5.4-1.3.6-2 .4-1.4-.4-2.7-1.1-3.8-2.2-1-1-1.8-2.2-2.1-3.5-.2-.8 0-1.5.4-2.1z' }]]
+};
+function icono(nombre) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  ICONOS[nombre].forEach(([tag, attrs]) => {
+    const f = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => f.setAttribute(k, v));
+    svg.appendChild(f);
+  });
+  return svg;
+}
+
+/** 56973219088 → "+56 9 7321 9088". */
+function telefonoLegible(numero) {
+  const m = /^569(\d{4})(\d{4})$/.exec(numero);
+  return m ? `+56 9 ${m[1]} ${m[2]}` : '+' + numero;
+}
+
+/** Botones grandes de Instagram, Facebook y WhatsApp (solo los configurados). */
+function dibujarRedes(contenedor, titulo) {
+  if (!contenedor) return;
+  vaciar(contenedor);
+  const botones = [];
+  const boton = (clase, href, nombre, detalle) => el('a', { class: 'red ' + clase, href: href, target: '_blank', rel: 'noopener' },
+    icono(clase), el('strong', {}, nombre), el('span', {}, detalle));
+  if (DATOS.instagram) botones.push(boton('instagram', `${HTTPS}www.instagram.com/${encodeURIComponent(DATOS.instagram)}/`, 'Instagram', '@' + DATOS.instagram));
+  if (DATOS.facebook) botones.push(boton('facebook', `${HTTPS}www.facebook.com/${encodeURIComponent(DATOS.facebook)}`, 'Facebook', DATOS.facebook));
+  if (DATOS.whatsapp) botones.push(boton('whatsapp', `${HTTPS}wa.me/${DATOS.whatsapp}`, 'WhatsApp', telefonoLegible(DATOS.whatsapp)));
+  if (!botones.length) return;
+  contenedor.appendChild(el('p', { class: 'titulo-redes' }, titulo));
+  contenedor.appendChild(el('div', { class: 'lista-redes' }, botones));
+}
+
 function mostrar() {
   const cont = document.getElementById('contenido');
   if (!DATOS) {
@@ -335,10 +380,8 @@ function mostrar() {
   }
   document.getElementById('negocio').textContent = DATOS.negocio;
   document.title = DATOS.negocio + ' · Catálogo';
-  const redes = document.getElementById('redes');
-  if (DATOS.whatsapp) redes.appendChild(el('a', { href: `${HTTPS}wa.me/${DATOS.whatsapp}`, target: '_blank', rel: 'noopener' }, 'WhatsApp'));
-  if (DATOS.instagram) redes.appendChild(el('a', { href: `${HTTPS}www.instagram.com/${encodeURIComponent(DATOS.instagram)}/`, target: '_blank', rel: 'noopener' }, 'Instagram @' + DATOS.instagram));
-  if (DATOS.facebook) redes.appendChild(el('a', { href: `${HTTPS}www.facebook.com/${encodeURIComponent(DATOS.facebook)}`, target: '_blank', rel: 'noopener' }, 'Facebook'));
+  dibujarRedes(document.getElementById('redes'), 'Síguenos y escríbenos');
+  dibujarRedes(document.getElementById('redes-pie'), '¿Dudas o buscas otra talla? Escríbenos');
 
   if (!DATOS.productos.length) {
     cont.appendChild(el('p', { class: 'vacio' }, 'Pronto publicaremos nuestros productos. Síguenos en redes sociales.'));
